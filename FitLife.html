@@ -1,0 +1,816 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1">&lt;title&gt;My Workout&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg: #080c10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card: #0d1117;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card2: #111820;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border: #1a2535;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent: #00c9b1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent2: #00e5c8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--yellow: #f5c542;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--yellow2: #ffe27a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--blue: #1a6fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--blue2: #4d8fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--blue-dim: #0a1e3a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text: #e2eaf5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted: #4a6080;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted2: #2a3d55;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom: 130px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* HEADER */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(160deg, #0a1628 0%, #080c10 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 48px 20px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(16px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header-top {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.logo {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: -0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(90deg, var(--accent2), var(--yellow));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.save-indicator {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: opacity 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.save-indicator.show { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* WEEK TABS */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.week-tabs {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.week-tabs::-webkit-scrollbar { display: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.week-tab {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.week-tab.active {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #080c10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* MAIN */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.main { padding: 16px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* BODYWEIGHT */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-label { font-size: 14px; font-weight: 600; color: var(--muted); flex: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-input-wrap { display: flex; align-items: center; gap: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-input {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 72px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-input:focus { border-color: var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-input.filled { border-color: var(--accent); background: rgba(0,201,177,0.07); color: var(--accent2); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bw-unit { font-size: 13px; color: var(--muted); font-weight: 500; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* DAY CARD */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-card.open { border-color: var(--accent); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-ua { background: rgba(26,111,255,0.18); color: var(--blue2); border: 1px solid rgba(26,111,255,0.3); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-la { background: rgba(0,201,177,0.15); color: var(--accent2); border: 1px solid rgba(0,201,177,0.3); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-ub { background: rgba(245,197,66,0.15); color: var(--yellow); border: 1px solid rgba(245,197,66,0.25); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-lb { background: rgba(0,201,177,0.08); color: var(--accent); border: 1px solid rgba(0,201,177,0.2); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-info { flex: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-name { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-chevron {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: transform 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-card.open .day-chevron { transform: rotate(180deg); color: var(--accent); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-body { display: none; padding: 0 16px 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.day-card.open .day-body { display: block; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* EXERCISE */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.exercise {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ex-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ex-name { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.3; color: var(--text); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ex-prescription {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(245,197,66,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(245,197,66,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ex-tip {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-left: 2px solid var(--blue-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sets-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 28px 1fr 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sets-header span {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.set-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 28px 1fr 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.set-num {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.set-input {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 9px 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.set-input:focus { border-color: var(--blue2); background: rgba(26,111,255,0.06); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.set-input.filled {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(0,201,177,0.07);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.start-weight-hint {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* NOTES */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.notes-area { margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.notes-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.notes-input {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 70px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resize: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.notes-input:focus { border-color: var(--blue2); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* TIMER */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-bar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #0a0f18;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 12px 20px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 200;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-display {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: -1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-width: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: color 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-display.running { color: var(--accent2); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-display.finished { color: var(--yellow); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-controls { display: flex; gap: 8px; flex: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-btn:active { transform: scale(0.96); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-start { background: var(--accent); color: #080c10; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-start.running { background: var(--blue); color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-reset { background: var(--card2); color: var(--muted); border: 1px solid var(--border); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-presets { display: flex; flex-direction: column; gap: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preset-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 5px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preset-btn:active { transform: scale(0.94); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preset-btn.selected { border-color: var(--accent); color: var(--accent2); background: rgba(0,201,177,0.1); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-progress { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timer-progress-fill {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(90deg, var(--blue2), var(--accent2), var(--yellow));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: width 1s linear;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* MISC */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 20px 0 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rest-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rest-title { font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 15px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.week-summary {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, rgba(26,111,255,0.1), rgba(0,201,177,0.06));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(0,201,177,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-stat { text-align: center; flex: 1; position: relative; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-stat:not(:last-child)::after {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>right: 0; top: 10%; bottom: 10%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-num { font-size: 26px; font-weight: 700; font-family: 'DM Mono', monospace; color: var(--accent2); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 500; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.deload-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, rgba(245,197,66,0.08), rgba(26,111,255,0.06));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(245,197,66,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.deload-card .rest-title { color: var(--yellow); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type=number]::-webkit-inner-spin-button,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type=number] { -moz-appearance: textfield; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="logo"&gt;⚡ My Workout&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="save-indicator" id="saveIndicator"&gt;✓ Saved&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="week-tabs" id="weekTabs"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="main" id="mainContent"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="timer-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timer-display" id="timerDisplay"&gt;1:30&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style="flex:1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timer-progress"&gt;&lt;div class="timer-progress-fill" id="timerFill"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timer-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="timer-btn btn-start" id="timerStartBtn" onclick="toggleTimer()"&gt;Start&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="timer-btn btn-reset" onclick="resetTimer()"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="timer-presets"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="preset-btn" onclick="setPreset(60)" id="p60"&gt;1:00&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="preset-btn selected" onclick="setPreset(90)" id="p90"&gt;1:30&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="preset-btn" onclick="setPreset(120)" id="p120"&gt;2:00&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const TOTAL_WEEKS = 12;</p>
+<p class="p2"><br></p>
+<p class="p1">const DAYS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: 'upper-a', name: 'Upper A', sub: 'Push Focus — Chest, Shoulders, Triceps',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>badgeClass: 'badge-ua', badgeText: 'MON',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ua1', name:'Barbell / DB Bench Press', prescription:'3 × 8–12', tip:'Keep shoulder blades squeezed back. Don\'t flare elbows wide.', sets:3, startWeight:'20kg bar / 8kg DBs' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ua2', name:'Seated DB Shoulder Press', prescription:'3 × 8–12', tip:'Press straight up, don\'t arch your lower back. Exhale on the way up.', sets:3, startWeight:'6–8kg DBs' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ua3', name:'Cable Chest Fly', prescription:'3 × 10–15', tip:'Slight bend in elbows throughout. Think "hugging a tree" — not rowing.', sets:3, startWeight:'8–10kg per side' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ua4', name:'Tricep Pushdown (Cable)', prescription:'3 × 10–15', tip:'Elbows glued to your sides. Control the return slowly — that\'s where the work is.', sets:3, startWeight:'10–12kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ua5', name:'Lat Pulldown', prescription:'3 × 10–12', tip:'Pull to your chest, squeeze shoulder blades together. No momentum!', sets:3, startWeight:'25–30kg' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: 'lower-a', name: 'Lower A', sub: 'Quad Focus — Quads, Glutes, Hamstrings',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>badgeClass: 'badge-la', badgeText: 'TUE',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'la1', name:'Barbell Back Squat', prescription:'3 × 8–12', tip:'Chest up, knees track over toes. Start with just the bar — nail the form first.', sets:3, startWeight:'20kg bar (empty)' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'la2', name:'Leg Press', prescription:'3 × 10–12', tip:'Feet shoulder-width, don\'t lock knees at the top. Keep lower back on the pad.', sets:3, startWeight:'40–50kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'la3', name:'Walking Lunges (DB)', prescription:'3 × 10 each', tip:'Long stride, back knee almost touches floor. Drive through the front heel.', sets:3, startWeight:'6–8kg DBs' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'la4', name:'Leg Extension', prescription:'3 × 12–15', tip:'Squeeze hard at the top for 1 second. Lower slowly — count to 3 on the way down.', sets:3, startWeight:'20–25kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'la5', name:'Standing Calf Raise', prescription:'3 × 15–20', tip:'Full range — all the way up AND down. Pause at the bottom for a stretch.', sets:3, startWeight:'Bodyweight / light DB' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: 'upper-b', name: 'Upper B', sub: 'Pull Focus — Back, Biceps, Rear Delts',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>badgeClass: 'badge-ub', badgeText: 'THU',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ub1', name:'Seated Cable Row', prescription:'3 × 8–12', tip:'Pull to your belly button. Elbows back, chest tall. Don\'t round forward on the return.', sets:3, startWeight:'25–30kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ub2', name:'DB Romanian Deadlift', prescription:'3 × 10–12', tip:'Hinge at hips with soft knees. Feel the hamstring stretch. Back stays flat.', sets:3, startWeight:'10–12kg DBs' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ub3', name:'Single Arm DB Row', prescription:'3 × 10–12 each', tip:'Support on bench. Pull elbow to the ceiling. Full stretch at the bottom.', sets:3, startWeight:'10–12kg DB' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ub4', name:'Face Pull (Cable)', prescription:'3 × 15', tip:'Pull to forehead, elbows high and wide. Amazing for posture — never skip this one!', sets:3, startWeight:'8–10kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'ub5', name:'DB Bicep Curl', prescription:'3 × 10–12', tip:'No swinging! Slow and controlled on the way down. Supinate your wrist at the top.', sets:3, startWeight:'6–8kg DBs' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: 'lower-b', name: 'Lower B', sub: 'Posterior Chain — Hamstrings, Glutes, Core',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>badgeClass: 'badge-lb', badgeText: 'FRI',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exercises: [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'lb1', name:'Romanian Deadlift (Barbell)', prescription:'3 × 8–12', tip:'Hinge — don\'t squat. Bar stays close to your body. Feel that hamstring stretch.', sets:3, startWeight:'25–30kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'lb2', name:'Hip Thrust (Barbell/Smith)', prescription:'3 × 10–12', tip:'Squeeze glutes hard at the top. Full extension. Drive through your heels.', sets:3, startWeight:'20kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'lb3', name:'Leg Curl (Machine)', prescription:'3 × 10–15', tip:'Lower slowly to a 3-count. The lowering phase builds most of the muscle.', sets:3, startWeight:'15–20kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'lb4', name:'Cable Pull-Through', prescription:'3 × 12–15', tip:'Hinge movement, not a squat. Squeeze glutes hard at the top.', sets:3, startWeight:'15kg' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id:'lb5', name:'Plank', prescription:'3 × 30–45 sec', tip:'Neutral spine, breathe normally. Squeeze glutes and brace your core throughout.', sets:3, startWeight:'Bodyweight' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const REST_DAYS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: 'Wednesday — Rest Day 🧘', msg: 'This is when your muscles actually grow. You earned this.' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: 'Saturday — Active Recovery 🚶', msg: '20–30 min walk or light Zone 2 cardio. You should be able to talk but not sing.' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ title: 'Sunday — Rest Day 💤', msg: 'Sleep well, eat well, prep for the week ahead. You\'ve got this.' },</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">let currentWeek = 1;</p>
+<p class="p1">let openDays = {};</p>
+<p class="p1">let timerSeconds = 90;</p>
+<p class="p1">let timerMax = 90;</p>
+<p class="p1">let timerRunning = false;</p>
+<p class="p1">let timerInterval = null;</p>
+<p class="p2"><br></p>
+<p class="p1">function sKey(w, exId, s, f) { return `wk${w}_${exId}_s${s}_${f}`; }</p>
+<p class="p1">function bwKey(w) { return `bw_wk${w}`; }</p>
+<p class="p1">function nKey(w, dId) { return `notes_wk${w}_${dId}`; }</p>
+<p class="p1">function load(k) { return localStorage.getItem(k) || ''; }</p>
+<p class="p1">function save(k, v) { localStorage.setItem(k, v); flashSaved(); }</p>
+<p class="p2"><br></p>
+<p class="p1">let saveFadeTimer;</p>
+<p class="p1">function flashSaved() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.getElementById('saveIndicator');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>clearTimeout(saveFadeTimer);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveFadeTimer = setTimeout(() =&gt; el.classList.remove('show'), 1500);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildWeekTabs() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c = document.getElementById('weekTabs');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let w = 1; w &lt;= TOTAL_WEEKS; w++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const b = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>b.className = 'week-tab' + (w === currentWeek ? ' active' : '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>b.textContent = 'W' + w;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>b.onclick = () =&gt; { currentWeek = w; buildWeekTabs(); buildMain(); };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>c.appendChild(b);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getStats(week) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let filled = 0, total = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>DAYS.forEach(d =&gt; d.exercises.forEach(ex =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let s = 1; s &lt;= ex.sets; s++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>total += 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (load(sKey(week, ex.id, s, 'kg'))) filled++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (load(sKey(week, ex.id, s, 'reps'))) filled++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return { filled, total, pct: total ? Math.round((filled/total)*100) : 0 };</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildMain() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const main = document.getElementById('mainContent');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stats = getStats(currentWeek);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const summary = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>summary.className = 'week-summary';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>summary.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-stat"&gt;&lt;div class="summary-num"&gt;W${currentWeek}&lt;/div&gt;&lt;div class="summary-lbl"&gt;Week&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-stat"&gt;&lt;div class="summary-num"&gt;${stats.pct}%&lt;/div&gt;&lt;div class="summary-lbl"&gt;Logged&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-stat"&gt;&lt;div class="summary-num"&gt;${stats.filled}&lt;/div&gt;&lt;div class="summary-lbl"&gt;Sets Done&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(summary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Bodyweight</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bwCard = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bwCard.className = 'bw-card';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bwVal = load(bwKey(currentWeek));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bwCard.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bw-label"&gt;⚖️ Bodyweight this week&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bw-input-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="number" class="bw-input${bwVal?' filled':''}" id="bwInput" placeholder="0.0" value="${bwVal}" step="0.1" inputmode="decimal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="bw-unit"&gt;kg&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(bwCard);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lbl1 = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lbl1.className = 'section-label';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lbl1.textContent = 'Training Days';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(lbl1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildDayCard(DAYS[0]));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildDayCard(DAYS[1]));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildRestCard(REST_DAYS[0]));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildDayCard(DAYS[2]));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildDayCard(DAYS[3]));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lbl2 = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lbl2.className = 'section-label';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lbl2.textContent = 'Recovery Days';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(lbl2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildRestCard(REST_DAYS[1]));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main.appendChild(buildRestCard(REST_DAYS[2]));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentWeek % 5 === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.className = 'deload-card';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.innerHTML = `&lt;div class="rest-title"&gt;🔁 Deload Week!&lt;/div&gt;&lt;div&gt;Use 60% of your usual weights and 2 sets per exercise. This is smart training — not slacking. Come back stronger.&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>main.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bwEl = document.getElementById('bwInput');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (bwEl) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bwEl.addEventListener('input', function() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>save(bwKey(currentWeek), this.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>this.classList.toggle('filled', !!this.value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildRestCard(data) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.className = 'rest-card';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>c.innerHTML = `&lt;div class="rest-title"&gt;${data.title}&lt;/div&gt;&lt;div&gt;${data.msg}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return c;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildDayCard(day) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dk = `open_${currentWeek}_${day.id}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const isOpen = !!openDays[dk];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.className = 'day-card' + (isOpen ? ' open' : '');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const header = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header.className = 'day-header';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="day-badge ${day.badgeClass}"&gt;${day.badgeText}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="day-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="day-name"&gt;${day.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="day-sub"&gt;${day.sub}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="day-chevron"&gt;▾&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>openDays[dk] = !openDays[dk];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.classList.toggle('open', openDays[dk]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const body = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body.className = 'day-body';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>day.exercises.forEach(ex =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const exDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>exDiv.className = 'exercise';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let setsHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="sets-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;Set&lt;/span&gt;&lt;span&gt;kg&lt;/span&gt;&lt;span&gt;Reps&lt;/span&gt;&lt;span&gt;RPE&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let s = 1; s &lt;= ex.sets; s++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const kgV = load(sKey(currentWeek, ex.id, s, 'kg'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rpV = load(sKey(currentWeek, ex.id, s, 'reps'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reV = load(sKey(currentWeek, ex.id, s, 'rpe'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setsHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="set-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="set-num"&gt;${s}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" class="set-input${kgV?' filled':''}" placeholder="kg" value="${kgV}" data-key="${sKey(currentWeek,ex.id,s,'kg')}" inputmode="decimal" step="0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" class="set-input${rpV?' filled':''}" placeholder="reps" value="${rpV}" data-key="${sKey(currentWeek,ex.id,s,'reps')}" inputmode="numeric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" class="set-input${reV?' filled':''}" placeholder="RPE" value="${reV}" data-key="${sKey(currentWeek,ex.id,s,'rpe')}" inputmode="numeric" min="1" max="10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>exDiv.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="ex-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="ex-name"&gt;${ex.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="ex-prescription"&gt;${ex.prescription}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="ex-tip"&gt;💡 ${ex.tip}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${setsHTML}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="start-weight-hint"&gt;📌 Suggested start: ${ex.startWeight}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>exDiv.querySelectorAll('.set-input').forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.addEventListener('input', function() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>save(this.dataset.key, this.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>this.classList.toggle('filled', !!this.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body.appendChild(exDiv);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nDiv.className = 'notes-area';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nVal = load(nKey(currentWeek, day.id));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nDiv.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="notes-label"&gt;Session Notes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;textarea class="notes-input" placeholder="How did it feel? Any PRs? What to improve next time..."&gt;${nVal}&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nDiv.querySelector('textarea').addEventListener('input', function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>save(nKey(currentWeek, day.id), this.value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body.appendChild(nDiv);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.appendChild(header);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card.appendChild(body);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return card;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// TIMER</p>
+<p class="p1">function setPreset(secs) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.preset-btn').forEach(b =&gt; b.classList.remove('selected'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('p' + secs).classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timerMax = secs; timerSeconds = secs;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (timerRunning) { clearInterval(timerInterval); timerRunning = false; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateTimerUI();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn = document.getElementById('timerStartBtn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.textContent = 'Start';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.className = 'timer-btn btn-start';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('timerDisplay').className = 'timer-display';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('timerFill').style.width = '100%';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function toggleTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn = document.getElementById('timerStartBtn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const display = document.getElementById('timerDisplay');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (timerRunning) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timerRunning = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.textContent = 'Resume';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.className = 'timer-btn btn-start';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display.className = 'timer-display';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (timerSeconds &lt;= 0) timerSeconds = timerMax;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timerRunning = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.textContent = 'Pause';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.className = 'timer-btn btn-start running';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display.className = 'timer-display running';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timerInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timerSeconds--;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateTimerUI();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('timerFill').style.width = ((timerSeconds / timerMax) * 100) + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (timerSeconds &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timerRunning = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.textContent = 'Done!';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = 'timer-btn btn-start';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display.className = 'timer-display finished';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('timerFill').style.width = '0%';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (navigator.vibrate) navigator.vibrate([200, 100, 200]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function resetTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timerRunning = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>timerSeconds = timerMax;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateTimerUI();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn = document.getElementById('timerStartBtn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.textContent = 'Start';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.className = 'timer-btn btn-start';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('timerDisplay').className = 'timer-display';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('timerFill').style.width = '100%';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateTimerUI() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m = Math.floor(timerSeconds / 60);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = timerSeconds % 60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('timerDisplay').textContent = m + ':' + String(s).padStart(2,'0');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">buildWeekTabs();</p>
+<p class="p1">buildMain();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
